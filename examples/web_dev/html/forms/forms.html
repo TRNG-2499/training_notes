@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--
+        HTML Form elements can be used to create simple (or complex) HTTP requests.
+
+        Important attributes for HTML forms include:
+            action : specify the URL where a request will be sent
+            method : specify the type of HTTP request to be sent
+                GET request : ask to retrieve data
+                POST request : submit data or verify sensitive information
+
+        When sending a request, the 'name' attribute of an HTML input field can be used to specify a parameter. Notice that the form below indicates that the text input field is named "q". This is because Google's search functionality recogonizes the parameter "q" as meaning the search term.
+    -->
+        <h1>HTML Form Basics</h1>
+    <form method="POST" action="https://www.google.com/search">
+        <!-- The 'value' determines the default value, but I can change the text in my form -->
+        <input type="text" name="q" value="Revature">
+        <input type="submit">
+    </form>
+
+
+    <!-- Note: Forms have a 'required' attribute that specifies that the input field must be provided
+      with a value before it can be submitted. This validation is done by your web browser
+      -->
+
+    <h1>Basic Text Input Types</h1>
+    <!-- The "type" attribute changes how an input looks and behaves -->
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+    <br />
+    <!-- Best practice: match the label's "for" to the input's "id" so screen readers and clicks work -->
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">  <!-- browser checks the email format for you expected schema: the '*' is 'some text' [ *@* ] -->
+
+    <br />
+    <label for="pwd">Password:</label>
+    <input type="password" id="pwd" name="password" minlength="8">  
+
+    <br />
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" min="18" max="99">
+
+    <h1>Selection Input Types</h1>
+    <br />
+    <!-- Checkboxes: pick zero or more -->
+    <input type="checkbox" id="newsletter" name="newsletter" checked>
+    <label for="newsletter">Subscribe to newsletter</label>
+
+    <br />
+    <!-- Radio buttons: the shared "name" groups them so only ONE can be selected -->
+    <input type="radio" id="light" name="theme" value="light">
+    <label for="light">Light</label>
+    <input type="radio" id="dark" name="theme" value="dark">
+    <label for="dark">Dark</label>
+
+    <br />
+
+    <!-- An empty value plus "disabled selected" makes a placeholder prompt -->
+    <!-- "value" is what gets sent to the server; the text between the tags is what the user sees -->
+    <label for="country">Country:</label>
+    <select id="country" name="country">
+        <option value="" disabled selected>-- Choose a country --</option>
+        <option value="us">United States</option>
+        <option value="ca">Canada</option>
+        <option value="mx">Mexico</option>
+    </select>
+
+    <br />
+    <!-- "multiple" lets users pick more than one (Ctrl/Cmd + click) -->
+    <label for="skills">Skills:</label>
+    <select id="skills" name="skills" multiple>
+        <!-- <optgroup> groups related options under a heading -->
+        <optgroup label="Front End">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+        </optgroup>
+        <optgroup label="Back End">
+            <option value="java">Java</option>
+        </optgroup>
+    </select>
+
+
+
+    <h1>Using Forms </h1>
+    <!-- Remember that 'action' should indicate where you want to send 
+        the form data - this might be a URL or an API endpoint 
+        
+        In this case, the data would be sent to a '/signup' endpoint (the assumption
+        here is that this is sent to a localhost server...)
+        -->
+    <form action="/signup" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="role">Role:</label>
+        <select id="role" name="role">
+            <option value="dev">Developer</option>
+            <option value="qa">QA Engineer</option>
+        </select>
+
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+
+        <button type="submit">Sign Up</button>
+    </form>
+    <!-- When submitted, the browser sends: name=...&role=...&notes=... -->
+    <!-- Only fields with a "name" attribute are sent -->
+     </body>
+</html>

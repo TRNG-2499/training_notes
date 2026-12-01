@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Inline Styles</title>
+</head>
+<body>
+    <!-- CSS Properties use a key:value pair 
+     Below the properties styled are:
+     background-color
+     font-famimly
+     color
+     font-size
+     -->
+    <div style=
+        "background-color: coral; 
+        font-family:'Times New Roman', Times, serif; 
+        color: purple; 
+        font-size: 20pt;"
+        >This is my first Division
+        </div>
+
+    <div style=
+        "background-color: skyblue; 
+        font-family:'Times New Roman', Times, serif; 
+        color: crimson; 
+        font-size: 36pt;"
+        >This is my second Division
+        <span
+            /* When including styling rules, 'cascading' means that all styling rules for
+                a parent element will apply to child elements, unless a more specific/overuling
+                style is applied to the child - in this case, we override the background-color 
+                inherited from the parent div to be white instead
+            */
+            style="background-color: white">
+            This is my Span inside of div - notice that styling rules 'cascade' to me!
+        </span>
+    </div>
+</body>
+</html>

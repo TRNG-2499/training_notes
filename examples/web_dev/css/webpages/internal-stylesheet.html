@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Internal Stylesheet</title>
+    <style>
+        p {
+           background-color: blue;
+           color: purple;
+           font-size: larger;
+        }
+
+        div {
+            background-color: burlywood;
+            color: darkblue;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        p, div, a {
+            font-weight: bold;
+        }
+
+        #joseph-special-div{
+            background-color: cornflowerblue;
+            color: brown;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 26pt;
+        }
+
+        .green_text {
+            color: green;
+        }
+
+        /* The following rule applies to LI elements nested within UL elements that have a class of 'red_list_item'
+            <ul>
+                <li class="red_list_item"></li>
+            </ul>
+         */
+        ul li.red_list_item {
+            color: red;
+        }
+
+        /*  applied to all paragraphs inside of a div
+        even if there are other elements surrounding that paragraph
+        
+        <div>
+            <div>
+                <section>
+                    <span>
+
+        */
+        div span {}
+
+        /*  
+        Immediate parent '>'
+        selector: div>span 
+
+        <div>
+            <span> <-- applies here
+
+
+        <div>
+            <div>
+                <section>
+                    <span> <- does not apply here!
+        */
+        div>span {
+
+        }
+    </style>
+</head>
+<body>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+
+    <div>This is my Div</div>
+
+    <a href="https://www.revature.com">Click to go to Revature</a>
+
+    <div id="joseph-special-div">This is Joseph's special div with its own unique ID value</div>
+
+    <!-- Remember that IDs should be unique! - this will still apply styling to this element, but this is not
+     appropriate use of ID in your HTML page -->
+    <p id="joseph-special-div">This p is also using the ID value 'joseph-special-div' meaning that its not too special afterall</p>
+
+    <div class="green_text">Div 1 with green-text class</div>
+    <div class="green_text">Div 2 with green-text class</div>
+
+    <ul class="green_text">
+        <li class="red_list_item">
+            Item 1
+        </li>
+        <li>
+            Item 2
+        </li>
+        <li>
+            Item 3
+        </li>
+    </ul>
+
+    <li class="red_list_item">
+        outside of list
+    </li>
+
+    <p class="red_list_item">
+        paragraph with red list item class
+    </p>
+    <!--
+        Class vs ID
+        Class and Id are both attributes that are used to identify elements of an HTML page.
+
+        Id should be unique to a single element across the entire page.
+        Multiple elements can "belong" to the same class.
+    -->
+</body>
+</html>
