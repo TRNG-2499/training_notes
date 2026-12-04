@@ -1,0 +1,1 @@
+{"version":3,"file":"keyof.js","sourceRoot":"","sources":["../src/keyof.ts"],"names":[],"mappings":";;AAQA,IAAI,QAAQ,GAAc,MAAM,CAAC;AAYjC,MAAM,GAAG;IACP,IAAI,GAAW,QAAQ,CAAC;IACxB,KAAK,GAAW,SAAS,CAAC;IAC1B,KAAK;QACH,OAAO,CAAC,GAAG,CAAC,QAAQ,CAAC,CAAC;IACxB,CAAC;CACF"}
