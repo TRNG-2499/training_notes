@@ -8,6 +8,7 @@ import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -76,8 +77,14 @@ public class PaycheckService {
 
     /*
      * This simple example is used to illustrate '@Transactional' on
-     * a method. Note: this only performs a single Transaction on the
-     * database (save) so it is not required to use @Transactional here
+     * a method. On its own, this only performs a single operation on the
+     * database (save) so @Transactional isn't strictly required here.
+     *
+     * PROPAGATION DEMO (REQUIRED - the default):
+     * When this is called from ANOTHER transactional bean
+     * (see PayrollService.runPayrollAllOrNothing), it JOINS the caller's
+     * transaction. If it throws, the caller's whole transaction is marked
+     * rollback-only - even if the caller catches the exception.
      */
     @Transactional
     public Paycheck createValidatedPaycheck(Paycheck paycheck) {
@@ -86,6 +93,19 @@ public class PaycheckService {
             // else this method may have already done.
             throw new IllegalStateException("Gross pay cannot be less than net pay");
         }
+        return paycheckRepository.save(paycheck);
+    }
+
+    /*
+     * PROPAGATION DEMO (REQUIRES_NEW):
+     * Identical logic to the method above, but it ALWAYS runs in its own
+     * brand new transaction. Any caller's transaction is suspended while
+     * this runs, and this commits or rolls back independently of the caller.
+     * (see PayrollService.runPayrollIndependently)
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public Paycheck createValidatedPaycheckInNewTransaction(Paycheck paycheck) {
+        validateGrossVsNet(paycheck);
         return paycheckRepository.save(paycheck);
     }
 
@@ -100,5 +120,13 @@ public class PaycheckService {
             throw new Exception("Hours worked is required"); // a CHECKED exception
         }
         return paycheckRepository.save(paycheck);
+    }
+
+
+    private void validateGrossVsNet(Paycheck paycheck) {
+        if (paycheck.getGrossPay().compareTo(paycheck.getNetPay()) < 0) {
+            // A RuntimeException - triggers an automatic rollback
+            throw new IllegalStateException("Gross pay cannot be less than net pay");
+        }
     }
 }

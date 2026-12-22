@@ -21,6 +21,12 @@ public class EmployeeController {
     // GET http://localhost:8080/employees
     @GetMapping
     public ResponseEntity<List<Employee>> getAllEmployees() {
+        // Your 'ResponseEntity' is build using builder-style static
+        // methods that are associated with different HTTP status codes
+        // For instance ResponseEntity.status(HttpStatus.CREATED).body(object)
+        // The RespnseEntity.ok is just a wrapper that creates a responseEntity
+        // with the status(HttpStatus.OK) and allows you to pass the body
+        // to that .ok() static method
         return ResponseEntity.ok(employeeService.getAllEmployees());
     }
 
@@ -34,6 +40,11 @@ public class EmployeeController {
         return ResponseEntity.ok(employeeService.getEmployeeById(id));
     }
 
+    // GET http://http://localhost:8080/employees/search/title=developer
+    // Showcases @RequestParam
+    // Request Param define a named parameter within your URL that is
+    // extracted and read by your Mapping annotated method - used for
+    // filtering for specific resources
     @GetMapping("/search")
     public ResponseEntity<List<Employee>> searchByTitle(@RequestParam String title) {
         return ResponseEntity.ok(employeeService.searchByTitle(title));
@@ -56,6 +67,7 @@ public class EmployeeController {
     // This allows you to pass the details of the Employee in the body
     // of the HTML request, and use the path variable to determine
     // which employee's details should be updated
+    // For put mapping I am using the ok status, but I could use another
     @PutMapping("/{id}")
     public ResponseEntity<Employee> replaceEmployee(@PathVariable Integer id,
                                                     @RequestBody Employee employee) {

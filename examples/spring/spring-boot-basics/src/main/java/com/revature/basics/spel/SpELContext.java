@@ -8,6 +8,9 @@ import org.springframework.expression.spel.support.StandardEvaluationContext;
 
 public class SpELContext {
     public static void main(String[] args) {
+        // Keep in mind - Spring has an ExpressionParser that it manages as a bean
+        // for you - this manual example just showcases what Spring is doing at a
+        // high level
         ExpressionParser parser = new SpelExpressionParser();
 
         // The following showcases examples requiring Context

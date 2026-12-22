@@ -8,6 +8,26 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/*
+ * @RestController: This annotation is a convenience annotation that
+ *  marks the annotated class as a Controller, and effectively marks
+ *  all mapping annotated methods in this class with the @ResponseBody
+ *  serializing the response as JSON (default) data
+ *
+ * @RequestMapping used at a class level, will apply this URL pattern
+ *  to all @RequestMapping (or specific HTTPMethod Mapping annotations)
+ *  within this controller class
+ *
+ * Note: This controller is calling our repository methods directly (this
+ * is just so that you can see the logic for an 'improved' call to the
+ * repository alongside the caller (the Controller method) in one place
+ * Typically, you would want any complex logic to be written in your
+ * service layer
+ *
+ * These methods do; however, showcase building different HTTP response
+ * codes into the responses, instead of a generic '200' or '400' depending
+ * on the success/failure
+ */
 @RestController
 @RequestMapping("/improved/employees")
 public class EmployeeControllerImproved {
@@ -17,6 +37,10 @@ public class EmployeeControllerImproved {
         this.employeeRepository = employeeRepository;
     }
 
+    /*
+     * @GetMapping is a convenience annotation for:
+     *      @RequestMapping(method=RequestMethod.GET)
+     */
     @GetMapping
     public List<Employee> getEmployeeData() {
         return employeeRepository.findAll();

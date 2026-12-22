@@ -26,10 +26,10 @@ public class EmployeeLogin {
     @Column(name = "empid")
     private Integer empId;
 
-    @Column(name = "username")
+    @Column(name = "username")  // This @Column annotation is not required
     private String username;
 
-    @Column(name = "password")
+    @Column(name = "password")  // This @Column annotation is not requried
     private String password;
 
     /*

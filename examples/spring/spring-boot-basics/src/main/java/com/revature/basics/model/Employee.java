@@ -4,20 +4,18 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.Column;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 
 // The @Entity annotation tells Spring Data JPA
 // That this class represents a record in our database
 // i.e. This model matches the expected table schema (columns)
-@Entity
-@Table(name = "employees", schema="examples")
+@Entity // Marks this class as a potentionally managed persistence object
+@Table(name = "employees", schema="examples")   // Specify table metadata using @Table annotation
 @Getter
 @Setter
+@ToString
 @NoArgsConstructor  // JPA requires a no-args constructor on every entity
 @AllArgsConstructor // convenient for creating fully-populated instances
 public class Employee {

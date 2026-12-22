@@ -8,6 +8,7 @@ import com.revature.basics.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /*
@@ -51,6 +52,8 @@ public class EmployeeService {
      * AFTER the employeeRepository.save() already succeeded, the database is
      * left in a broken, half-finished state. An employee exists with no way
      * to log in, and nothing rolls back to prevent that from happening...
+     *
+     *
      */
     @Transactional
     public Employee onboardNewEmployee(Employee newEmployee, EmployeeLogin newLogin) {
