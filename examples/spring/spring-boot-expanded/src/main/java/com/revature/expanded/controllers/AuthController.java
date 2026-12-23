@@ -22,7 +22,9 @@ public class AuthController {
     public ResponseEntity<String> logout(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session != null) {
-            session.invalidate();
+            session.invalidate();   // This session.invalidate() removes the HttpSession for this request
+                                    // effectively logging the user our (removes the Authenticated user
+                                    // information from Spring Security
         }
         return ResponseEntity.ok("Logged Out successfully");
     }

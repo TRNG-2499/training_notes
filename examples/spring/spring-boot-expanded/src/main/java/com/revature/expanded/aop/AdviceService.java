@@ -24,7 +24,8 @@ public class AdviceService {
          * this can cause some bugs with your Aspects and @Advice code! be aware
          * of this interaction!
          */
-        otherMethod();
+//        otherMethod(); // When calling another method in a class directly, this will supercede
+                        // the proxy -> avoid doing this if you want to avoid bugs with AoP!
 
         return "The data provided: [" + value + "] was processed successfully";
     }

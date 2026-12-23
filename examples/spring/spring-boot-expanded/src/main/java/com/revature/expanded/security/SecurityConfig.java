@@ -38,61 +38,6 @@ public class SecurityConfig {
     }
 
     /*
-     * The @Order annotation determines how spring Security will handle
-     * a request for different endpoints (i.e. the first SecurityFilterChain
-     * that would allow a user access to the endpoint is used, based on the
-     * order number provided)
-     *
-     * Because this SecurityFilterChain is a "catch-all" for any other endpoint
-     * This will cause issues for Spring Security to process requests using
-     * Method-level security.
-     */
-    @Bean
-    @Order(3)
-    public SecurityFilterChain basicChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> auth
-                        .anyRequest()
-                        .authenticated());
-        /*
-         * 'permitAll()' can be used to allow requests with no authentication
-         * required
-         *
-         * '.authenticated()' requires that a user is authenticated in order to
-         * access our application/endpoints
-         */
-
-        /*
-         * After you create a SecurityFilterChain Spring's default
-         * behavior backs off entirely.
-         *
-         * The following line re-enables the 'login form' (i.e. sending
-         * requests via an HTML form)
-         */
-        http.formLogin(Customizer.withDefaults());
-
-        /*
-         * The following line of code is required for demonstrations
-         * using Postman. Postman is not submitting an HTML form in
-         * the same way that your browser would - this HTTP basic allows
-         * for non-form based HTTP requests to be processed
-         */
-        http.httpBasic(Customizer.withDefaults());
-
-        // Uncomment the following line(s) to see the effect of CSRF & CORS
-        // Allow Cors Configuration (required for frontend application to work)
-        http.cors(Customizer.withDefaults());
-
-        /*
-         * The following disables CSRF - This is really only required for Postman
-         * to work correctly
-         */
-        http.csrf(csrf -> csrf.disable());
-
-        return http.build();
-    }
-
-
-    /*
      * Authentication with Spring Security requires a Password encoder (spring
      * expects a hashed password). The bean below registers a password encoder
      * using BCrypt - Spring Security's standard and recommended choice
@@ -148,13 +93,67 @@ public class SecurityConfig {
         http.securityMatcher("/logins/**", "/actuator/**")
                 .authorizeHttpRequests(auth -> auth
                 .anyRequest()
-                .hasRole("ADMIN") // RBAC
+                .hasRole("ADMIN") // RBAC - "ROLE_ADMIN"
         );
         http.formLogin(Customizer.withDefaults());
         http.httpBasic(Customizer.withDefaults());
 
         http.cors(Customizer.withDefaults());
         http.csrf(csrf -> csrf.disable());
+        return http.build();
+    }
+
+    /*
+     * The @Order annotation determines how spring Security will handle
+     * a request for different endpoints (i.e. the first SecurityFilterChain
+     * that would allow a user access to the endpoint is used, based on the
+     * order number provided)
+     *
+     * Because this SecurityFilterChain is a "catch-all" for any other endpoint
+     * This will cause issues for Spring Security to process requests using
+     * Method-level security.
+     */
+    @Bean
+    @Order(3)
+    public SecurityFilterChain basicChain(HttpSecurity http) throws Exception {
+        http.authorizeHttpRequests(auth -> auth
+                .anyRequest()
+                .authenticated());
+        /*
+         * 'permitAll()' can be used to allow requests with no authentication
+         * required
+         *
+         * '.authenticated()' requires that a user is authenticated in order to
+         * access our application/endpoints
+         */
+
+        /*
+         * After you create a SecurityFilterChain Spring's default
+         * behavior backs off entirely.
+         *
+         * The following line re-enables the 'login form' (i.e. sending
+         * requests via an HTML form)
+         */
+        http.formLogin(Customizer.withDefaults());
+
+        /*
+         * The following line of code is required for demonstrations
+         * using Postman. Postman is not submitting an HTML form in
+         * the same way that your browser would - this HTTP basic allows
+         * for non-form based HTTP requests to be processed
+         */
+        http.httpBasic(Customizer.withDefaults());
+
+        // Uncomment the following line(s) to see the effect of CSRF & CORS
+        // Allow Cors Configuration (required for frontend application to work)
+        http.cors(Customizer.withDefaults());
+
+        /*
+         * The following disables CSRF - This is really only required for Postman
+         * to work correctly
+         */
+        http.csrf(csrf -> csrf.disable());
+
         return http.build();
     }
 }

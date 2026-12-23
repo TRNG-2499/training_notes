@@ -8,6 +8,8 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
  * the '@PreAuthorize' annotation anywhere in the project
  */
 @Configuration
-@EnableMethodSecurity
+@EnableMethodSecurity   // You must have this annotation on an @Configuration annotated
+                        // bean in order for Spring Security to allow Method-level Authorizatino
+                        // code to be supported (i.e. '@PreAuthorize')
 public class MethodSecurityConfig {
 }

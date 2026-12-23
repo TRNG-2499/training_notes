@@ -31,6 +31,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PaycheckRepositoryDataJpaTest {
 
     // This entity represents our 'test database'
+    // Note: This TestEntityManager only used a default (public) schema without extra config
+    // You can supply a schema.sql file in the test/resources in order to configure any specific
+    // schema requirement to match your application (e.g. my application expects to use an
+    // 'examples' schema)
     @Autowired
     private TestEntityManager testEntityManager;
 
@@ -50,7 +54,7 @@ class PaycheckRepositoryDataJpaTest {
         Paycheck paycheck = buildPaycheck(1000, new BigDecimal("3200.00"));
 
         // when we persist the ID to the database, it should be provded with one
-        testEntityManager.persistAndFlush(paycheck);
+        testEntityManager.persistAndFlush(paycheck); // This will verify the Entity's structure (annotations used)
 
         /*
          * persistAndFlush() causes Hibernate to assign the generated ID

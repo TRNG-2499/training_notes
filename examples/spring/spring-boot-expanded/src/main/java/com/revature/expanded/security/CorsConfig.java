@@ -25,6 +25,11 @@ public class CorsConfig {
          * Note: You could use a wildcard here, but you should never
          * be this lax. Make sure that you only list the exact, trusted
          * endpoints.
+         *
+         * When you get a deployment endpoint e.g. (aws lambda might give you
+         *  something like 'https://aws-region-1234567') and this is the only
+         *  endpoint (or one of a few endpoints) that your REST API will
+         *  communicate with
          */
         corsConfig.setAllowedOrigins( List.of("http://localhost:4200",
                 "http://localhost:3000", "http://localhost:5173") );
